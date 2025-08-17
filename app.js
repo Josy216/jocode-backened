@@ -9,8 +9,14 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 dotenv.config();    
-app.use(cors());
 app.use(express.json());
+
+app.use(cors({
+  origin: ['https://jocode.devs.josephteka.com', 'http://localhost:8080'], 
+  credentials: true 
+}));
+
+
 
 // Start the server and connect to the database
 db.connect((err) => {
